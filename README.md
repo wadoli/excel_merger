@@ -1,51 +1,27 @@
-# ai-project-template
-
-**A template for starting new ai projects @ Kanton Zürich.**
-
-![GitHub License](https://img.shields.io/github/license/machinelearningZH/ai-project-template)
-[![PyPI - Python](https://img.shields.io/badge/python-v3.11+-blue.svg)](https://github.com/machinelearningZH/ai-project-template)
-[![GitHub Stars](https://img.shields.io/github/stars/machinelearningZH/ai-project-template.svg)](https://github.com/machinelearningZH/ai-project-template/stargazers)
-[![GitHub Issues](https://img.shields.io/github/issues/machinelearningZH/ai-project-template.svg)](https://github.com/machinelearningZH/ai-project-template/issues)
-[![GitHub Pull Requests](https://img.shields.io/github/issues-pr/machinelearningZH/ai-project-template.svg)](https://img.shields.io/github/issues-pr/machinelearningZH/ai-project-template)
-[![Current Version](https://img.shields.io/badge/version-0.1-green.svg)](https://github.com/machinelearningZH/ai-project-template)
-<a href="https://github.com/astral-sh/ruff"><img alt="linting - Ruff" class="off-glb" loading="lazy" src="https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json"></a>
-
-<details>
-<summary>Contents</summary>
-
-- [Features](#features)
-- [Installation](#installation)
-- [Usage](#usage)
-- [Project Team](#project-team)
-- [Feedback and Contributing](#feedback-and-contributing)
-- [License](#license)
-
-</details>
-
-![](imgs/example.png)
+# Excel merger
 
 ## Features
 
-- **Minimal pyproject.toml** with `ruff` and `pre-commit`.
-- **Github runners**.
-- **Pre-commit config**: `ruff` and a few other checks such as secrets and large files
-- **Readme template** with relevant sections for open-sourcing a project.
+- Merges multiple Excel files' worksheets into a single output file
+- Maintains column consistency across all worksheets
+- Adds source file and sheet name columns to the output
+- Handles column order matching
+- Removes empty rows
+- Provides detailed logging of the merge operation
+- Robust error handling
+- User-friendly command-line interface
 
 ## Installation
 
 Get started by:
 
-1. Adjust the project name in pyproject.toml.
-2. Rename the folder ```ai_project_template``` to the new project name
-3. Rewrite this ```README.md```
-
 ```bash
 # Clone the repository
-git clone https://github.com/machinelearningZH/ai-project-template.git
-cd ai-project-template
+git clone https://github.com/wadoli/excel_merger.git
+cd excel_merger
 
 # Install venv and dependencies
-pip3 install uv
+pipx install uv
 uv venv
 source .venv/bin/activate
 uv sync
@@ -53,19 +29,35 @@ uv sync
 
 ## Usage
 
-Describe how your project is used, what requirements there are and how the code is run.
+Here's how to use the script:
+
+1. Basic usage (merge all sheets from two Excel files):
+```
+python excel_merger.py -o merged_output.xlsx inputfile1.xlsx inputfile2.xlsx
+```
+
+2. Exclude specific sheets:
+```
+python excel_merger.py -o merged_output.xlsx -e "inputfile1.xlsx:Sheet3,Summary;inputfile2.xlsx:Hidden" inputfile1.xlsx inputfile2.xlsx
+```
+
+3. Enable verbose logging:
+```
+python excel_merger.py -v -o merged_output.xlsx inputfile1.xlsx inputfile2.xlsx
+```
+
 
 ## Project Information
 
-Describe the reason for why this project exists. Give the necessary broader context.
+This project exists because we often collect the same information on different municipalities in Excel files using the same table layout.
 
 ## Project Team
 
-**Chantal Amrhein**, **Patrick Arnecke** – [Statistisches Amt Zürich: Team Data](https://www.zh.ch/de/direktion-der-justiz-und-des-innern/statistisches-amt/data.html)
+**Oliver Waddell** – [Built Heritage Service at the Canton of Zürich](https://www.zh.ch/de/baudirektion.html)
 
 ## Feedback and Contributing
 
-We welcome feedback and contributions! [Email us](mailto:datashop@statistik.zh.ch) or open an issue or pull request.
+We welcome feedback and contributions! Just open an issue or pull request.
 
 We use [`ruff`](https://docs.astral.sh/ruff/) for linting and formatting.
 
@@ -81,4 +73,4 @@ This project is licensed under the MIT License. See the [LICENSE](LICENSE) file 
 
 ## Disclaimer
 
-This software (the Software) incorporates the open-source model XXXXX (the Model) and has been developed according to and with the intent to be used under Swiss law. Please be aware that the EU Artificial Intelligence Act (EU AI Act) may, under certain circumstances, be applicable to your use of the Software. You are solely responsible for ensuring that your use of the Software as well as of the underlying Model complies with all applicable local, national and international laws and regulations. By using this Software, you acknowledge and agree (a) that it is your responsibility to assess which laws and regulations, in particular regarding the use of AI technologies, are applicable to your intended use and to comply therewith, and (b) that you will hold us harmless from any action, claims, liability or loss in respect of your use of the Software.
+By using this Software, you acknowledge and agree that you will hold us harmless from any action, claims, liability or loss in respect of your use of the Software.
